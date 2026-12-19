@@ -1,0 +1,7 @@
+# PixGo
+
+> Resize, crop and convert photos in batches. Adjust quality and download your images without uploading originals.
+
+- [Open the app](https://pixgo.kio.run/#app)
+- [Tiếng Việt](https://pixgo.kio.run/vi/)
+- [5KBS](https://www.5kbs.com/en/app/pixgo)

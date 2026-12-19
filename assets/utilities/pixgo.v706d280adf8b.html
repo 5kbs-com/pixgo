@@ -1,0 +1,137 @@
+<!-- 5KBS PixGo workspace; shared shell and theme are supplied by the host. -->
+<div class="cvt-app-wrapper">
+<div class="list-header noselect" id="listHeader">
+<h2>Selected files <span id="fileCountText"></span></h2>
+<div class="file-list-actions">
+<button aria-label="Clear all selected files" class="btn-clear-all flex-center button" id="clearAllBtn" type="button">
+<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                        Clear List
+                    </button>
+<button class="button primary" id="convertTopBtn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m13 2-10 12h9l-1 8 10-12h-9z"/></svg>Convert Images</button>
+</div>
+</div>
+<div class="success-msg-box noselect" id="successMessage" role="alert">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+<span id="successMessageText"></span>
+</div>
+<div aria-live="polite" class="file-list" id="fileList"></div>
+<div aria-label="Select or drop images here to process" class="dropzone noselect" id="dropZone" role="button" tabindex="0">
+<span class="dropzone-icon">
+<svg aria-hidden="true" fill="none" height="48" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="48"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" x2="12" y1="3" y2="15"></line></svg>
+</span>
+<h2>Select or drop images</h2>
+<p>Batch process up to 50MB per file</p>
+<p>SVG, PNG, JPEG, WebP, AVIF, ICO, GIF and BMP</p>
+<input accept=".svg,.png,.jpg,.jpeg,.webp,.avif,.ico,.gif,.bmp,image/svg+xml,image/png,image/jpeg,image/webp,image/avif,image/x-icon,image/gif,image/bmp" aria-label="File upload input" class="d-none" id="fileInput" multiple="" type="file"/>
+</div>
+<div class="settings-grid" id="settingsGrid">
+<div class="form-group">
+<label class="noselect" for="formatSelect">Target format</label>
+<select id="formatSelect" name="formatSelect"></select>
+<label class="mt-12 noselect" for="qualitySlider">Output quality <span id="qualityText">80%</span><small class="est-size" id="estSizeText">Estimated reduction: ~13%</small></label>
+<div class="quality-wrapper" id="qualityGroup">
+<input id="qualitySlider" max="100" min="1" name="qualitySlider" type="range" value="80"/>
+</div>
+
+</div>
+<div class="form-group">
+<label class="noselect" for="resizeMode">Dimensions (px)</label>
+<select class="mb-8" id="resizeMode" name="resizeMode">
+<option value="proportional">Maintain aspect ratio</option>
+<option value="stretch">Force exact size</option>
+<option value="cover">Smart crop to fit</option>
+</select>
+<div class="resize-inputs">
+<input aria-label="Target width in pixels" id="resizeWidth" min="1" name="resizeWidth" placeholder="W" type="number"/>
+<button aria-label="Lock aspect ratio" class="btn-lock unlocked flex-center noselect button" id="lockRatioBtn" title="Lock aspect ratio" type="button">
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><rect height="11" rx="2" ry="2" width="18" x="3" y="11"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path></svg>
+</button>
+<input aria-label="Target height in pixels" id="resizeHeight" min="1" name="resizeHeight" placeholder="H" type="number"/>
+</div>
+</div>
+<div class="settings-naming-row full-width">
+<div class="form-group full-width" id="aspectRatioGroup">
+<label class="noselect" for="cropRatio">Crop ratio <span class="text-sm color-primary font-normal d-none" id="ratioWarn">Disabled by exact mode</span></label>
+<select id="cropRatio" name="cropRatio"><option value="original">Original - keep the source aspect ratio</option><option value="custom">Custom - enter your own width and height</option><option value="1:1">1:1 - square images and avatars</option><option value="4:5">4:5 - portrait posts</option><option value="3:4">3:4 - portrait photography</option><option value="2:3">2:3 - portrait prints and pins</option><option value="9:16">9:16 - vertical video covers and stories</option><option value="9:19.5">9:19.5 - tall phone wallpaper</option><option value="4:3">4:3 - standard photos and slides</option><option value="3:2">3:2 - classic landscape photography</option><option value="5:4">5:4 - 10 × 8 photo prints</option><option value="7:5">7:5 - 7 × 5 photo prints</option><option value="16:9">16:9 - widescreen video thumbnails</option><option value="16:10">16:10 - desktop and laptop wallpaper</option><option value="1.91:1">1.91:1 - wide social link images</option><option value="2:1">2:1 - panoramic banners</option><option value="2.63:1">2.63:1 - wide cover photo (e.g. 820 × 312)</option><option value="3:1">3:1 - panoramic headers</option><option value="4:1">4:1 - slim banners</option><option value="21:9">21:9 - ultrawide screens</option><option value="32:9">32:9 - super ultrawide screens</option><option value="1.85:1">1.85:1 - cinema flat</option><option value="2.39:1">2.39:1 - cinema scope</option><option value="1.618:1">1.618:1 - golden ratio, landscape</option><option value="1:1.618">1:1.618 - golden ratio, portrait</option><option value="1.414:1">1.414:1 - A-series paper, landscape</option><option value="1:1.414">1:1.414 - A-series paper, portrait</option></select>
+<div class="form-row d-none mt-8 max-w-200 align-end" id="customRatioContainer">
+<input aria-label="Custom ratio width" id="customRatioW" min="0.01" step="any" placeholder="W" type="number"/>
+<input aria-label="Custom ratio height" id="customRatioH" min="0.01" step="any" placeholder="H" type="number"/>
+</div>
+</div>
+<div class="form-group filename-group"><label class="noselect" for="renamePattern">Filename pattern</label>
+<input id="renamePattern" name="renamePattern" type="text" value="[name]_pixgo_[w]x[h]"/></div>
+</div>
+<section class="full-width px-background">
+<details class="px-settings-disclosure">
+<summary>Output background</summary>
+<div class="px-settings-content">
+<div id="backgroundModeGroup">
+<label for="backgroundMode">Background type</label>
+<select id="backgroundMode" name="backgroundMode">
+<option value="color" selected>Solid color</option>
+<option value="transparent">Transparent</option>
+</select>
+</div>
+<div id="backgroundColorGroup" class="px-background-color">
+<label for="backgroundColor">Background color</label>
+<input id="backgroundColor" name="backgroundColor" type="color" value="#ffffff"/>
+</div>
+</div>
+</details>
+</section>
+<section class="full-width px-watermark" data-pixgo-watermark></section>
+<div class="full-width settings-actions-row noselect">
+<button aria-label="Reset settings to defaults" class="btn-text color-secondary flex-center button" id="resetSettingsBtn" type="button">
+<svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><polyline points="3 3 3 8 8 8"></polyline></svg>
+                            Reset to defaults
+                        </button>
+<button aria-label="Save current preferences" class="btn-text color-primary flex-center button" id="saveSettingsBtn" type="button">
+<svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                            Save preferences
+                        </button>
+</div>
+</div>
+<div class="action-grid noselect" id="actionGrid">
+<button aria-label="Start converting images" class="btn-primary flex-center btn-disabled button primary" disabled="" id="convertBtn" type="button">
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg> 
+                        Convert images
+                    </button>
+<button aria-label="Download processed images as ZIP" class="btn-secondary flex-center btn-disabled button" disabled="" id="downloadAllBtn" type="button">
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
+                        Download Zip
+                    </button>
+</div>
+<div class="action-grid d-none noselect" id="postActionGrid">
+<button class="button secondary" id="backBtn" type="button" aria-label="Back to image settings">Back</button>
+<button aria-label="Clear list and start over" class="btn-secondary flex-center button" id="startOverBtn" type="button">
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+                        Start over
+                    </button>
+<button aria-label="Download processed images as ZIP" class="btn-primary flex-center button" id="downloadAllPostBtn" type="button">
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
+                        Download Zip
+                    </button>
+</div>
+</div><div aria-labelledby="previewModalTitle" aria-modal="true" class="modal-overlay noselect" data-title="Preview" data-utility-modal="show" id="previewModal" role="dialog">
+<div class="modal-content">
+<div class="modal-header">
+<h2 class="modal-title" id="previewModalTitle">Live Preview</h2>
+<button aria-label="Close preview" class="modal-close flex-center button" id="closeModal" type="button">
+<svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+</button>
+</div>
+<div class="preview-area" id="previewCanvasArea">
+<div class="preview-toolbar"><div class="mode-switcher"><button type="button" id="previewOriginal" class="button active">Original</button><button type="button" id="previewProcessed" class="button">Processed</button></div><span id="previewSize"></span><a class="button secondary" id="previewDownload" download>Download original</a></div>
+<img alt="Image preview" id="previewImg"/>
+</div>
+</div>
+</div><div class="fatal-error-overlay noselect" id="canvasBlockerOverlay">
+<div class="fatal-error-box">
+<div class="flex-center">
+<svg fill="none" height="48" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="48"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" x2="12" y1="9" y2="13"></line><line x1="12" x2="12.01" y1="17" y2="17"></line></svg>
+</div>
+<h3 class="fatal-error-title">Image Access Required</h3>
+<p class="fatal-error-msg">Image access is blocked by your browser settings or a privacy extension. Allow image access for this site, then try again.</p>
+<button class="btn-retry-canvas button" id="btnRetryCanvas" type="button">Verify access</button>
+</div>
+</div>
